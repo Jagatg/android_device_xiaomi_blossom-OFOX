@@ -62,3 +62,6 @@ PRODUCT_SYSTEM_PROPERTIES += \
 
 # VNDK
 PRODUCT_TARGET_VNDK_VERSION := 30
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.frp.pst=/dev/block/platform/bootdevice/by-name/frp
