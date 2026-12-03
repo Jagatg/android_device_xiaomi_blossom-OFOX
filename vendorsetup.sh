@@ -143,7 +143,8 @@ FOX_PATCH_DIR="$FOX_PATCH_ROOT/device/xiaomi/blossom/patches"
 
 for FOX_PATCH in \
     "$FOX_PATCH_DIR/0001-recovery-detect-device-codename-from-hwname.patch" \
-    "$FOX_PATCH_DIR/0002-recovery-ui-qol-improvements.patch"
+    "$FOX_PATCH_DIR/0002-recovery-ui-qol-improvements.patch" \
+    "$FOX_PATCH_DIR/0003-recovery-fbe-filename-mode-fallback.patch"
 do
     if [ ! -f "$FOX_PATCH" ]; then
         echo "ERROR: Patch not found: $FOX_PATCH"

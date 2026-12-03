@@ -1,0 +1,16 @@
+diff --git a/partition.cpp b/partition.cpp
+--- a/partition.cpp
++++ b/partition.cpp
+@@ -961,9 +961,11 @@
+ 				size_t colon_loc = FBE.find(":");
+ 				if (colon_loc == std::string::npos) {
+ 					property_set("fbe.contents", FBE.c_str());
+-					property_set("fbe.filenames", "");
+-					LOGINFO("FBE contents '%s', filenames ''\n", FBE.c_str());
++					char filenames[PROPERTY_VALUE_MAX] = {};
++					property_get("ro.crypto.volume.filenames_mode", filenames, "");
++					property_set("fbe.filenames", filenames);
++					LOGINFO("FBE contents '%s', filenames '%s'\n", FBE.c_str(), filenames);
+ 					break;
+ 				}
+ 				std::string FBE_contents, FBE_filenames;
